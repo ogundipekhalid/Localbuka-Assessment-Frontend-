@@ -16,21 +16,28 @@ A full-stack restaurant discovery assessment using ASP.NET Core, EF Core/SQLite,
 
 ## Run the backend
 
-1. Copy `Backend/src/LocalBuka.API/appsettings.Example.json` to `appsettings.Development.json`.
-2. Replace the example JWT key with a random string of at least 32 characters. `appsettings.Development.json` is ignored by Git so this local signing key is not committed.
-3. Start the API:
+From the workspace root containing both `Backend/` and `Mobile/`, run:
 
 ```powershell
 cd Backend
 dotnet restore
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$key = [Convert]::ToBase64String($bytes)
+dotnet user-secrets set "Jwt:Key" $key --project src/LocalBuka.API/LocalBuka.API.csproj
+$rng.Dispose()
+Remove-Variable bytes, key, rng
 dotnet run --project src/LocalBuka.API/LocalBuka.API.csproj
 ```
 
-The API listens on the URLs shown by .NET (`http://localhost:49325` and `https://localhost:49324` with the checked-in launch profile). In Development it applies the initial migration and seeds 50 restaurants.
+The API targets **.NET 10** and uses **SQLite**, a free local database requiring no separate database server. It listens on the URLs shown by .NET (`http://localhost:49325` and `https://localhost:49324` with the checked-in launch profile). In Development it applies the initial migration and seeds 50 restaurants.
 
-Never commit a real JWT key or `.env` file.
+The generated signing key is stored in .NET User Secrets outside the repository. Keep real JWT keys and passwords out of source control; `appsettings.Development.json` and `.env` are ignored by Git. For deployment, provide the backend key using the hosting provider's secret environment configuration (`Jwt__Key`). `EXPO_PUBLIC_API_URL` is public client configuration—do not put secrets in `EXPO_PUBLIC_*` variables.
 
 ## Run the mobile app
+
+Open a second terminal at the workspace root (the folder containing both repositories), then run:
 
 ```powershell
 cd Mobile
