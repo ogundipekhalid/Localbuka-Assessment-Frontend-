@@ -18,7 +18,14 @@ function Screens() {
         <Stack.Screen name="Discover" component={DiscoveryScreen} options={({ navigation }) => ({
           title: 'LocalBuka',
           headerRight: () => <Button title={session ? 'Log out' : 'Log in'}
-            onPress={() => session ? signOut() : navigation.navigate('Account')} />,
+            onPress={async () => {
+              if (session) {
+                await signOut();
+                navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] });
+              } else {
+                navigation.navigate('Account');
+              }
+            }} />,
         })} />
         <Stack.Screen name="Restaurant" component={DetailScreen} options={{ title: 'Restaurant' }} />
         <Stack.Screen name="Account" component={AuthScreen} options={{ title: 'Your account' }} />

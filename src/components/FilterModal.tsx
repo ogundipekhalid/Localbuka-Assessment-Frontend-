@@ -1,6 +1,6 @@
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { Filters, noFilters } from '../types/restaurant';
+import { Filters, getPriceTierRange, noFilters } from '../types/restaurant';
 import { Chip } from './Chip';
 
 const cuisines = ['Nigerian', 'Swallow', 'Suya and Grill', 'Jollof', 'Pepper Soup', 'Continental', 'Desserts'];
@@ -33,7 +33,7 @@ export function FilterModal({ visible, filters: f, onChange, onClose }: Props) {
             <ScrollView contentContainerStyle={styles.content}>
               {group('Cuisine', cuisines.map(c => <Chip key={c} label={c} active={f.cuisine.includes(c)}
                 onPress={() => set({ cuisine: f.cuisine.includes(c) ? f.cuisine.filter(x => x !== c) : [...f.cuisine, c] })} />))}
-              {group('Price', [1, 2, 3, 4].map(p => <Chip key={p} label={'₦'.repeat(p)} active={f.priceTier === p}
+              {group('Price per person (estimate)', [1, 2, 3, 4].map(p => <Chip key={p} label={getPriceTierRange(p)} active={f.priceTier === p}
                 onPress={() => set({ priceTier: f.priceTier === p ? undefined : p })} />))}
               {group('Minimum rating', [3, 3.5, 4, 4.5].map(r => <Chip key={r} label={`${r}+`} active={f.minRating === r}
                 onPress={() => set({ minRating: f.minRating === r ? undefined : r })} />))}

@@ -21,4 +21,15 @@ export type Filters = {
   openNow: boolean;
 };
 
+export const PRICE_TIER_RANGES: Record<number, string> = {
+  1: 'Up to ₦2,000',
+  2: '₦2,001–₦5,000',
+  3: '₦5,001–₦10,000',
+  4: 'Over ₦10,000',
+};
+
+export function getPriceTierRange(tier: number): string {
+  return PRICE_TIER_RANGES[tier] ?? 'Price varies';
+}
+
 export const noFilters: Filters = { cuisine: [], openNow: false };

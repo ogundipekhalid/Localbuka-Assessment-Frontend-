@@ -17,7 +17,7 @@ export function LandingScreen({ navigation }: any) {
           <Pressable style={styles.primary} onPress={() => navigation.navigate('Discover')}>
             <Text style={styles.primaryText}>Explore restaurants</Text>
           </Pressable>
-          <Pressable style={styles.secondary} onPress={() => navigation.navigate('Account')}>
+          <Pressable style={styles.secondary} onPress={() => navigation.navigate('Account', { returnTo: 'Discover' })}>
             <Text style={styles.secondaryText}>Log in or create an account</Text>
           </Pressable>
         </View>

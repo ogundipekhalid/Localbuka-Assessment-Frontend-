@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { useAuth } from '../context/AuthContext';
 import { getApiErrorMessage } from '../utils/messages';
 
-export function AuthScreen({ navigation }: any) {
+export function AuthScreen({ navigation, route }: any) {
   const { signIn } = useAuth();
   const [register, setRegister] = useState(false);
   const [fullName, setName] = useState('');
@@ -20,7 +20,9 @@ export function AuthScreen({ navigation }: any) {
     setError('');
     try {
       await signIn(register ? 'register' : 'login', { fullName, email: email.trim(), password });
-      navigation.goBack();
+      if (route.params?.returnTo) {
+        navigation.reset({ index: 0, routes: [{ name: route.params.returnTo }] });
+      } else navigation.goBack();
     } catch (e) {
       setError(getApiErrorMessage(e));
       setBusy(false);

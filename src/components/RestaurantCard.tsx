@@ -1,5 +1,5 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { Restaurant } from '../types/restaurant';
+import { getPriceTierRange, Restaurant } from '../types/restaurant';
 
 export function RestaurantCard({ item }: { item: Restaurant }) {
   return (
@@ -11,7 +11,7 @@ export function RestaurantCard({ item }: { item: Restaurant }) {
           <Text style={[styles.status, item.isOpen ? styles.open : styles.closed]}>{item.isOpen ? 'Open' : 'Closed'}</Text>
         </View>
         <Text style={styles.cuisine}>{item.cuisines.join(', ')}</Text>
-        <Text style={styles.meta}>★ {item.rating.toFixed(1)} · {'₦'.repeat(item.priceTier)} · {item.deliveryTimeMinutes} min</Text>
+        <Text style={styles.meta}>★ {item.rating.toFixed(1)} · Est. {getPriceTierRange(item.priceTier)} per person · {item.deliveryTimeMinutes} min</Text>
       </View>
     </View>
   );

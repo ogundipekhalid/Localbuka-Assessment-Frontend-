@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useDebounce } from '../hooks/useDebounce';
 import { useRestaurants } from '../hooks/useRestaurants';
-import { Filters, noFilters, Sort } from '../types/restaurant';
+import { Filters, getPriceTierRange, noFilters, Sort } from '../types/restaurant';
 import { FilterModal } from '../components/FilterModal';
 import { RestaurantList } from '../components/RestaurantList';
 import { SearchHeader } from '../components/SearchHeader';
@@ -21,7 +21,7 @@ export function DiscoveryScreen({ navigation }: any) {
       patch: { cuisine: filters.cuisine.filter(value => value !== cuisine) },
     })),
   ];
-  if (filters.priceTier) activeFilters.push({ label: '₦'.repeat(filters.priceTier), patch: { priceTier: undefined } });
+  if (filters.priceTier) activeFilters.push({ label: getPriceTierRange(filters.priceTier), patch: { priceTier: undefined } });
   if (filters.minRating) activeFilters.push({ label: `${filters.minRating}+ stars`, patch: { minRating: undefined } });
   if (filters.dietary) activeFilters.push({ label: filters.dietary, patch: { dietary: undefined } });
   if (filters.openNow) activeFilters.push({ label: 'Open now', patch: { openNow: false } });
